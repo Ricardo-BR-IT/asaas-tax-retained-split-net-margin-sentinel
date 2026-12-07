@@ -1,0 +1,34 @@
+{
+  "slug": "asaas-tax-retained-split-net-margin-sentinel",
+  "name": "Asaas Tax-Retained Split & Net Margin Sentinel",
+  "platform": "asaas",
+  "niche": "Asaas & Flapp Store (flappstore.asaas.com) • B2B Service Tax Compliance",
+  "pitch_summary": "Automates the calculation of federal tax retentions (PIS/COFINS/CSLL/IRRF) for service invoices above R$ 215,05, adjusting dynamic splits based on the net amount after MDR fees and legal withholdings.",
+  "price_display": "R$ 149,90/mês",
+  "actions": [
+    "calculate_federal_retentions",
+    "apply_tax_adjusted_split",
+    "audit_net_margin_leakage"
+  ],
+  "sample_payload": {
+    "gross_invoice_amount": 5000.0,
+    "service_type_code": "01.01",
+    "is_b2b_transaction": true,
+    "split_recipients": [
+      {
+        "wallet_id": "wallet_667788",
+        "fixed_percentage": 20.0
+      }
+    ],
+    "asaas_mdr_fee_fixed": 0.99,
+    "asaas_mdr_percentage": 1.99,
+    "apply_pcc_retention": true
+  },
+  "scopes": [
+    "payments:write",
+    "invoices:read",
+    "transfer:write",
+    "split:write"
+  ],
+  "payment_url": "https://buy.stripe.com/aFaeVfaoh6y60hKgUH9N506"
+}
